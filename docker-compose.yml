@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    image: chat-with-pdf-rag:latest
+    ports:
+      - "8000:7860"
+    env_file:
+      - .env
+    environment:
+      PORT: "7860"
+      LOG_JSON: "true"
+    volumes:
+      # Persist uploads, the vector DB, and the model cache across restarts.
+      - uploads:/app/uploads
+      - chroma:/app/chroma_db
+      - hf-cache:/home/app/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  chroma:
+  hf-cache:
